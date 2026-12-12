@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- only load things from this site. no inline scripts allowed, that's why theme-init.js is its own file -->
+    <!-- Everything comes from this origin. No inline scripts or styles, which is why theme-init.js is its own file. -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
@@ -13,7 +13,9 @@
       name="description"
       content="A notebook documenting a home self-hosting setup: Home Assistant, TrueNAS, the *arr media stack, Frigate cameras, and a hand-built dashboard."
     />
-    <!-- link previews (discord, whatsapp, twitter etc) -->
+    <meta name="author" content="Matei" />
+
+    <!-- link previews (Discord, WhatsApp and friends) -->
     <meta property="og:title" content="Matei's Homelab" />
     <meta
       property="og:description"
@@ -34,22 +36,27 @@
       content="A notebook documenting a home self-hosting setup: Home Assistant, TrueNAS, the *arr media stack, Frigate cameras, and a hand-built dashboard."
     />
     <meta name="twitter:image" content="https://maty3378.github.io/Matei-s-home-Projects/images/dashboard.jpg" />
-    <meta name="theme-color" content="#2c3e50" />
-    <meta name="color-scheme" content="light dark" />
+    <!-- theme-init.js swaps this to the light colour when the light theme is on -->
+    <meta name="theme-color" content="#131519" />
+    <meta name="color-scheme" content="dark light" />
 
-    <!-- sets light/dark before anything shows up, so it doesn't flash -->
+    <!-- sets the theme before first paint, so there's no flash of the wrong one -->
     <script src="theme-init.js"></script>
 
-    <!-- favicon: just the computer emoji -->
+    <!-- favicon: two rack units with green status lights, inlined so it costs no request -->
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131519'/%3E%3Crect x='7' y='9' width='18' height='5' rx='1.5' fill='none' stroke='%23E8A33D' stroke-width='2'/%3E%3Crect x='7' y='18' width='18' height='5' rx='1.5' fill='none' stroke='%23E8A33D' stroke-width='2'/%3E%3Ccircle cx='10.5' cy='11.5' r='1.3' fill='%234ADE80'/%3E%3Ccircle cx='10.5' cy='20.5' r='1.3' fill='%234ADE80'/%3E%3C/svg%3E"
     />
 
     <link rel="stylesheet" href="style.css" />
 
+    <!-- the three fonts used above the fold; the 500-weight mono can wait -->
+    <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- info for search engines -->
+    <!-- structured data for search engines (not a script that runs, so the CSP is fine with it) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -71,31 +78,32 @@
     </script>
   </head>
 
-  <body>
+  <body id="top">
     <a class="skip-link" href="#about">Skip to content</a>
 
+    <header class="site-header">
+      <h1><a href="#top">Matei's Homelab</a></h1>
 
-    <header>
-      <h1>Matei's Homelab</h1>
-      <p class="tagline">self-hosting since 2022</p>
-    </header>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#stack">The stack</a>
+        <a href="#setup">Setup</a>
+        <a href="#notes">Field notes</a>
+        <a href="#story">Story</a>
+        <a href="#gallery">Photos</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-    <nav>
-      <a href="#about">About</a>
-      <a href="#stack">The stack</a>
-      <a href="#setup">Setup</a>
-      <a href="#notes">Field notes</a>
-      <a href="#story">Story</a>
-      <a href="#gallery">Photos</a>
-      <a href="#contact">Contact</a>
-      <button id="theme-toggle" type="button">
-        <span class="to-dark">&#127769; Dark mode</span>
-        <span class="to-light">&#9728;&#65039; Light mode</span>
+      <!-- script.js sets the aria-label to match the current theme -->
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-    </nav>
+    </header>
 
     <main>
     <section id="about">
+      <p class="label">Self-hosting since 2022</p>
       <h2>I put things on old computers</h2>
 
       <p class="lede">
@@ -118,7 +126,7 @@
           <span>Oct 2026</span>
         </div>
 
-        <!-- led "on" = green dot (running), "work" = orange dot (still configuring) -->
+        <!-- led "on" = green (running), "work" = amber (still configuring); the sr-only text says it in words -->
         <ul class="services">
           <li><span class="led on"><span class="sr-only">Running: </span></span> Home Assistant <i>automation</i></li>
           <li><span class="led on"><span class="sr-only">Running: </span></span> TrueNAS <i>storage</i></li>
@@ -143,6 +151,7 @@
     </section>
 
     <section id="stack">
+      <p class="label">What's running</p>
       <h2>Four setups, roughly</h2>
 
       <div class="cards">
@@ -197,6 +206,7 @@
     </section>
 
     <section id="setup">
+      <p class="label">How it's wired</p>
       <h2>One box, two pools</h2>
 
       <p class="lede">
@@ -204,7 +214,7 @@
         talks to which, the bit I always forget first.
       </p>
 
-      <!-- the wiring diagram. plain svg, the d-* classes in style.css colour it -->
+      <!-- Wiring diagram: hand-written SVG. The d-* classes in style.css colour it, so it follows the theme. -->
       <figure class="diagram">
         <div class="diagram-scroll">
           <svg viewBox="0 0 880 590" role="img" aria-labelledby="diagram-title diagram-desc">
@@ -330,6 +340,7 @@
     </section>
 
     <section id="notes">
+      <p class="label">Problems I've hit</p>
       <h2>Field notes</h2>
 
       <p class="lede">
@@ -337,10 +348,14 @@
         fixed it — written down so I stop re-solving things from scratch.
         Tap one to open it, or search for an error message.
       </p>
+      <noscript><p class="lede">Search and filters need JavaScript; the notes themselves work without it.</p></noscript>
 
       <div class="notes-tools">
         <label class="sr-only" for="note-search">Search field notes</label>
-        <input id="note-search" class="note-search" type="search" placeholder="Search notes — 403, quota, Tailscale…" autocomplete="off" />
+        <div class="search-wrap">
+          <input id="note-search" class="note-search" type="search" placeholder="Search notes — 403, quota, Tailscale…" autocomplete="off" spellcheck="false" />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+        </div>
         <button type="button" id="toggle-notes" class="tool-btn">Expand all</button>
       </div>
 
@@ -353,12 +368,17 @@
         <button type="button" class="filter" data-filter="dashboard" aria-pressed="false">Dashboard</button>
       </div>
 
-      <p class="notes-empty" id="notes-empty" role="status" hidden>No notes match that.</p>
+      <p class="notes-count" id="notes-count" role="status"></p>
+      <p class="notes-empty" id="notes-empty" hidden>
+        No notes match that.
+        <button type="button" class="link-btn" id="notes-reset">Clear search and filters</button>
+      </p>
 
       <!--
-        each note: tag + title in the summary, then Problem / Why / Fix.
-        data-tag has to match one of the filter buttons above, and the id is
-        what the # link uses, so don't change ids once they're up.
+        Adding a note: copy a <details> block. Tag + title go in the summary,
+        then Problem / Why / Fix. data-tag must match one of the filter
+        buttons above. The id is the note's permalink, so never change one
+        that's already been published.
       -->
       <div class="notes">
 
@@ -729,6 +749,7 @@ zfs set quota=130G Pool/frigate</code></pre>
     </section>
 
     <section id="story">
+      <p class="label">How it got here</p>
       <h2>Three years, in order</h2>
 
       <div class="step">
@@ -786,12 +807,16 @@ zfs set quota=130G Pool/frigate</code></pre>
     </section>
 
     <section id="gallery">
+      <p class="label">Photos</p>
       <h2>What it actually looks like</h2>
 
+      <!-- srcset = small files for the grid; src = the full-size one the viewer opens -->
       <div class="shots">
         <figure>
           <img
             src="images/dashboard.jpg"
+            srcset="images/dashboard-760.jpg 760w, images/dashboard.jpg 2000w"
+            sizes="(min-width: 860px) 280px, (min-width: 560px) 50vw, 100vw"
             alt="My home dashboard: weather forecast, sunrise times, air quality, light controls for each room, quick scenes and the living room media players"
             loading="lazy"
             decoding="async"
@@ -803,7 +828,10 @@ zfs set quota=130G Pool/frigate</code></pre>
         <figure>
           <img
             src="images/tower.jpg"
+            srcset="images/tower-640.jpg 640w, images/tower.jpg 1012w"
+            sizes="(min-width: 860px) 280px, (min-width: 560px) 50vw, 100vw"
             alt="The TrueNAS tower with its side panel off: Ryzen cooler, ASUS PRIME A320 board and three hard drives in orange caddies, an old Samsung monitor sitting on top"
+            loading="lazy"
             decoding="async"
             width="1012"
             height="1800"
@@ -818,6 +846,8 @@ zfs set quota=130G Pool/frigate</code></pre>
         <figure>
           <img
             src="images/arr-stack.png"
+            srcset="images/arr-stack-760.jpg 760w, images/arr-stack.png 1000w"
+            sizes="(min-width: 860px) 280px, (min-width: 560px) 50vw, 100vw"
             alt="The TrueNAS apps list: Bazarr, Frigate, Jellyfin, Plex, Radarr, Sonarr, qBittorrent and the rest, mostly running"
             loading="lazy"
             decoding="async"
@@ -830,9 +860,14 @@ zfs set quota=130G Pool/frigate</code></pre>
     </section>
 
     <section id="log">
+      <p class="label">Site log</p>
       <h2>What changed, and when</h2>
 
       <ul class="log">
+        <li>
+          <time datetime="2026-11">Nov 2026</time>
+          <p>The photo viewer pages through every photo, note search shows a count and listens for <kbd>/</kbd>, and the theme follows your system until you pick one. Smaller photo files in the grid.</p>
+        </li>
         <li>
           <time datetime="2026-10">Oct 2026</time>
           <p>Notes got search, expand-all and their own links. Added the wiring diagram, the specs and a photo viewer.</p>
@@ -853,6 +888,7 @@ zfs set quota=130G Pool/frigate</code></pre>
     </section>
 
     <section id="contact">
+      <p class="label">Say hi</p>
       <h2>Get in touch</h2>
 
       <div class="note">
@@ -875,16 +911,21 @@ zfs set quota=130G Pool/frigate</code></pre>
       </p>
     </footer>
 
-    <!-- photo viewer, script.js fills it in when you click a photo -->
-    <dialog id="lightbox" class="lightbox" aria-label="Photo">
+    <!-- photo viewer; script.js fills it in when a photo is clicked -->
+    <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
       <img alt="" />
-      <p class="lightbox-caption"></p>
       <div class="lightbox-bar">
-        <button type="button" class="tool-btn lightbox-close">Close</button>
+        <p class="lightbox-caption"></p>
+        <span class="lightbox-count"></span>
+        <button type="button" class="tool-btn lightbox-prev" aria-label="Previous photo">&larr;</button>
+        <button type="button" class="tool-btn lightbox-next" aria-label="Next photo">&rarr;</button>
+        <button type="button" class="tool-btn lightbox-close" autofocus>Close</button>
       </div>
     </dialog>
 
-    <button id="back-to-top" type="button" aria-label="Back to top">&uarr; Top</button>
+    <button id="back-to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
 
     <script src="script.js" defer></script>
   </body>
